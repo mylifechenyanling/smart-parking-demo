@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智慧停车场系统 · 交互演示实例</title>
+<meta name="description" content="智慧停车场系统课程答辩演示实例：入场识别、车位引导、停放监测、反向寻车、计费缴费、出场放行全流程仿真，含管理员后台与运维中心。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A7059'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">P</div>
+      <div class="brand-text">
+        <h1>智慧停车场系统</h1>
+        <p>计算机系统的初步分析与设计 · 交互演示实例</p>
+      </div>
+    </div>
+
+    <div class="clock-bar" aria-label="模拟时钟">
+      <span class="clock-label">模拟时间</span>
+      <span class="clock-time" id="clockTime">--</span>
+      <div class="speed-group" role="group" aria-label="时间倍速">
+        <button class="speed-btn active" data-speed="1" type="button">1×</button>
+        <button class="speed-btn" data-speed="60" type="button">60×</button>
+      </div>
+      <button class="ghost-btn" id="btnSkip" type="button">+30 分钟</button>
+    </div>
+
+    <nav class="role-tabs" aria-label="角色切换">
+      <button class="role-tab active" data-role="owner" type="button">车主端</button>
+      <button class="role-tab" data-role="admin" type="button">管理员后台<em class="tab-badge" id="badgeAdmin" hidden></em></button>
+      <button class="role-tab" data-role="ops" type="button">运维中心<em class="tab-badge" id="badgeOps" hidden></em></button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="ghost-btn" id="btnReset" type="button">重置演示</button>
+      <button class="primary-btn" id="btnAuto" type="button">一键自动演示</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="card map-card">
+    <div class="card-head">
+      <div>
+        <h2>停车场实时状态</h2>
+        <p class="card-sub">点击车位可查询详情：车主端可预约 / 取消预约，管理员与运维可停用 / 恢复车位</p>
+      </div>
+      <span class="sim-pill">纯前端仿真</span>
+    </div>
+    <div class="map-wrap" id="mapWrap">
+      <div id="mapBox"></div>
+      <div class="narration" id="narration" hidden>
+        <span class="narration-dot"></span>
+        <span id="narrationText"></span>
+        <button id="btnCancelDemo" type="button">停止</button>
+      </div>
+      <div class="popover" id="popover" hidden></div>
+    </div>
+    <div class="map-foot">
+      <div class="legend">
+        <span><i class="sw sw-free"></i>空闲</span>
+        <span><i class="sw sw-occ"></i>占用</span>
+        <span><i class="sw sw-res"></i>已预约</span>
+        <span><i class="sw sw-fault"></i>停用 / 离线</span>
+        <span><i class="sw sw-guide"></i>推荐车位</span>
+        <span><i class="sw sw-walk"></i>步行路线</span>
+      </div>
+      <div class="gate-chips">
+        <span class="chip" id="chipGateIn"><i></i>入口道闸 · 关闭</span>
+        <span class="chip" id="chipGateOut"><i></i>出口道闸 · 关闭</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card role-panel" id="rolePanel"></section>
+    <section class="card log-card">
+      <div class="card-head slim">
+        <h2>系统日志</h2>
+        <span class="card-sub">最新在前</span>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  本页面为课程《专业导引与职涯规划》答辩演示用纯前端仿真实例：车牌识别、车位传感、道闸与支付均为浏览器内模拟，数据仅保存在当前页面内存中，刷新即重置。
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
