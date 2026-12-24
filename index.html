@@ -31,7 +31,7 @@
     </div>
 
     <nav class="role-tabs" aria-label="角色切换">
-      <button class="role-tab active" data-role="owner" type="button">车主端</button>
+      <button class="role-tab" data-role="owner" type="button">车主端</button>
       <button class="role-tab" data-role="admin" type="button">管理员后台<em class="tab-badge" id="badgeAdmin" hidden></em></button>
       <button class="role-tab" data-role="ops" type="button">运维中心<em class="tab-badge" id="badgeOps" hidden></em></button>
     </nav>
@@ -47,10 +47,13 @@
   <section class="card map-card">
     <div class="card-head">
       <div>
-        <h2>停车场实时状态</h2>
-        <p class="card-sub">点击车位可查询详情：车主端可预约 / 取消预约，管理员与运维可停用 / 恢复车位</p>
+        <h2>停车场实时状态 <span class="venue-tag">演示车场：商场地下车库 B1 · 40 车位</span></h2>
+        <p class="card-sub">点击车位可查询详情与三源感知状态：车主端可预约 / 取消预约，管理员与运维可停用 / 恢复车位</p>
       </div>
-      <span class="sim-pill">纯前端仿真</span>
+      <div class="head-chips">
+        <button class="mini-btn" id="btnAbout" type="button">演示说明</button>
+        <span class="sim-pill">纯前端仿真</span>
+      </div>
     </div>
     <div class="map-wrap" id="mapWrap">
       <div id="mapBox"></div>
@@ -90,10 +93,78 @@
 </main>
 
 <footer class="foot">
-  本页面为课程《专业导引与职涯规划》答辩演示用纯前端仿真实例：车牌识别、车位传感、道闸与支付均为浏览器内模拟，数据仅保存在当前页面内存中，刷新即重置。
+  本页面为课程《专业导引与职涯规划（计算机科学与技术）》答辩演示用纯前端仿真实例：车牌识别、车位传感、道闸与支付均为浏览器内模拟；车场规模与收费标准为演示假设参数；数据保存在浏览器本地存储，可在「管理员后台 → 数据备份与恢复」导出、恢复或重置。汇报人：黄中鸿 · 计算机26222 · 学号 26010422217
 </footer>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal-mask" id="loginModal" hidden>
+  <div class="modal-card login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <button class="modal-close" type="button" data-login-action="close" aria-label="关闭登录弹窗">×</button>
+    <div class="login-head">
+      <span class="login-badge">系统管理 · 身份核验</span>
+      <h2 id="loginTitle">用户登录 · 身份核验</h2>
+      <p>登录成功后按角色加载功能与权限，并签发访问令牌（演示账号密码均为 123456）。</p>
+    </div>
+    <div class="login-accounts" id="loginAccounts"></div>
+    <form class="login-form" id="loginForm" autocomplete="off" novalidate>
+      <div class="login-form-row">
+        <label class="field"><span>账号</span><input id="loginUser" type="text" placeholder="owner / admin / ops" autocomplete="username" spellcheck="false"></label>
+        <label class="field"><span>密码</span><input id="loginPw" type="password" placeholder="演示密码 123456" autocomplete="current-password"></label>
+      </div>
+      <div class="form-error" id="loginErr" hidden></div>
+      <div class="login-actions">
+        <button class="primary-btn login-submit" type="submit">登录并签发访问令牌</button>
+        <button class="ghost-btn" type="button" data-login-action="guest">暂不登录，仅查看实时车位</button>
+      </div>
+    </form>
+    <p class="login-note">密码以哈希值比对（演示用哈希，非真实加密）；同一账号连续 5 次失败锁定 60 秒；账号启用 / 停用由管理员在「管理员后台 → 用户管理」维护。</p>
+  </div>
+</div>
+
+<div class="modal-mask" id="aboutModal" hidden>
+  <div class="modal-card about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button class="modal-close" type="button" data-about-close aria-label="关闭演示说明">×</button>
+    <div class="login-head">
+      <span class="login-badge">演示说明</span>
+      <h2 id="aboutTitle">仿真边界与系统架构映射</h2>
+      <p>本页面是课程《专业导引与职涯规划（计算机科学与技术）》答辩演示用纯前端仿真实例，与答辩汇报 PPT 的概要设计一一对应。</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-block">
+        <h4>四层架构映射</h4>
+        <ul>
+          <li><b>表现层</b>：车主端 / 管理员后台 / 运维中心页面，登录后按角色加载</li>
+          <li><b>业务逻辑层</b>：车位预约、进出场判断、计费结算、支付回调、异常处理</li>
+          <li><b>数据访问层</b>：浏览器本地存储（localStorage）模拟数据库，支持 JSON 备份 / 恢复</li>
+          <li><b>硬件接口层</b>：车牌识别相机、道闸、车位传感器、LED 引导屏的界面仿真</li>
+        </ul>
+      </div>
+      <div class="about-block">
+        <h4>五个功能模块</h4>
+        <ul>
+          <li><b>用户管理</b>：登录鉴权、访问令牌、角色权限、账号启停、密码重置</li>
+          <li><b>车位管理</b>：车位状态、预约与超时释放、停用 / 恢复、多源感知</li>
+          <li><b>停车交易</b>：入场识别 → 引导 → 监测 → 反向寻车 → 出场放行</li>
+          <li><b>支付管理</b>：时长计费、微信 / 支付宝 / 无感支付、回调与失败留痕</li>
+          <li><b>统计报表</b>：统计卡、时段入场图、支付方式占比、进出记录 CSV</li>
+        </ul>
+      </div>
+      <div class="about-block">
+        <h4>仿真边界（演示假设）</h4>
+        <p>车牌 OCR、车位传感（地感 / 超声波 / 视频）、道闸、支付与数据库均为浏览器内模拟，不调用真实接口；车场规模（40 车位）与收费标准（首小时 ¥5 等）为演示假设参数，真实项目需实地调研；数据保存在当前浏览器本地存储，可在「管理员后台 → 数据备份与恢复」导出、恢复或重置。</p>
+      </div>
+      <div class="about-block">
+        <h4>真实系统技术栈（对应汇报 PPT）</h4>
+        <p>前端：微信小程序 / Vue　后端：Java Spring Boot / Python Flask　数据库：MySQL + Redis　硬件对接：HTTP / MQTT　车牌识别：第三方接口或 SDK　工程：Git、云服务器、接口测试与日志。</p>
+      </div>
+    </div>
+    <div class="about-foot">
+      <span>汇报人：黄中鸿 · 计算机26222 · 学号 26010422217 · 指导教师：骆代富</span>
+      <button class="primary-btn" type="button" data-about-close>我知道了</button>
+    </div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
